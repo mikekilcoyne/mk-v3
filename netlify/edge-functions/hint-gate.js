@@ -1,4 +1,4 @@
-// Password gate for /hint (the Hey! I'm New in Town pitch deck).
+// Password gate for /hint (the Hey! I'm New in Town pitch deck) and /hint-roadmap (the 90-day roadmap).
 // Runs on Netlify's edge, so the deck, its photos and the PDF are all behind it.
 const PASSWORD = "HINT";           // case-insensitive
 const COOKIE = "hint_ok";
@@ -18,7 +18,7 @@ input{width:100%;box-sizing:border-box;font:700 20px/1 inherit;padding:14px 16px
 button{margin-top:14px;width:100%;font:900 18px/1 inherit;letter-spacing:.1em;text-transform:uppercase;padding:16px;border-radius:999px;border:4px solid #140a1c;background:#ffc83a;box-shadow:5px 5px 0 #140a1c;cursor:pointer}
 .err{color:#c2185b;font-weight:700;margin:12px 0 0;font-size:15px}
 </style></head><body>
-<form method="POST"><h1><span>HEY!</span> I'm New in Town</h1><p>Enter the password to see the deck.</p>
+<form method="POST"><h1><span>HEY!</span> I'm New in Town</h1><p>Enter the password to come on in.</p>
 <input name="pw" type="password" autocomplete="off" autofocus aria-label="Password">
 <button type="submit">Let me in</button>${wrong ? '<div class="err">Not quite. Try again.</div>' : ''}</form>
 </body></html>`;
@@ -32,7 +32,7 @@ export default async (request, context) => {
     const pw = (form?.get("pw") || "").toString().trim().toUpperCase();
     if (pw === PASSWORD) {
       return new Response(null, { status: 303, headers: {
-        Location: "/hint/",
+        Location: new URL(request.url).pathname.startsWith("/hint-roadmap") ? "/hint-roadmap/" : "/hint/",
         "Set-Cookie": `${COOKIE}=1; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax`,
       }});
     }

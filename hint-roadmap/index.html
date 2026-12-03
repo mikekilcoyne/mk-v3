@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HINT 90-Day Roadmap</title>
+<style>
+/* VOICE: the HINT deck (mikekilcoyne.com/hint) — 90s sitcom open, warm, playful, built to finish
+   IDEA: the deck's title slide carried into a working page — sepia house push-in, HEY! slammed over it
+   PICTURE: full-bleed house wide shot with the HEY! art centered, neon "I'm New in Town", credit-serif subhead
+   COLOUR/TYPE: deck tokens (ink, cream, yellow, magenta, purple, teal, sky, tomato, pink, mint); Covered By Your Grace, Credit serif italic, Inter Display Black, Bricolage
+   LAYOUT: one coloured "studio" band per section; cream cards + buttons in the Breakfast Clubbing kit (2px ink border, 7px radius, 3px 3px 0 hard shadow) */
+@font-face{font-family:Bricolage;src:url(fonts/Bricolage.woff) format("woff");font-weight:200 800}
+@font-face{font-family:"Covered By Your Grace";src:url(fonts/CoveredByYourGrace.woff) format("woff")}
+@font-face{font-family:Credit;src:url(fonts/Credit-BoldItalic.woff) format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"Inter Display";src:url(fonts/InterDisplay-Black.woff) format("woff");font-weight:900}
+:root{color-scheme:dark;--tan:#f2e2c2;--ink:#140a1c;--cream:#fff6e4;--yellow:#ffc83a;--magenta:#b42cb0;--purple:#5b2a9e;--deep:#24103a;--teal:#17b3a6;--sky:#4fc0ee;--tomato:#e5472d;--pink:#ff6fb0;--mint:#7ff0dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:#0b0610;color:var(--cream);font:400 17px/1.55 Bricolage,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:auto;padding:clamp(36px,5vw,72px) max(5vw,16px)}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;place-items:center;overflow:hidden;background:#1b1020;text-align:center;isolation:isolate}
+.hero .bg,.hero .bloom{position:absolute;inset:-3%;background:url(img/house_hero.jpg) center 55%/cover;z-index:-3}
+.hero .bg{filter:grayscale(1) sepia(.8) saturate(1.35) contrast(1.05) brightness(.82);animation:pushin 16s ease-in-out infinite alternate}
+.hero .bloom{filter:blur(18px) grayscale(1) sepia(.8) brightness(1.1);mix-blend-mode:screen;opacity:.28;z-index:-2;animation:pushin 16s ease-in-out infinite alternate}
+.hero .tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,200,120,.10) 0%,rgba(40,15,60,.2) 45%,rgba(30,10,45,.75) 100%),radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(20,6,30,.6) 100%)}
+.hero .stamp{position:absolute;right:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,34px);font:700 clamp(12px,1.4vw,16px)/1 ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.12em;color:#ff9a3c;opacity:.85;text-shadow:0 0 6px rgba(255,140,40,.7)}
+.hero .inner{padding:40px 16px 56px;width:100%}
+.hero .art{width:min(760px,96vw);margin:0 auto -6%;filter:drop-shadow(0 10px 18px rgba(20,6,30,.45));animation:slam .7s cubic-bezier(.2,1.6,.35,1) both}
+.hero .art img{width:100%;display:block}
+.hand{font-family:"Covered By Your Grace","Comic Sans MS",cursive;font-weight:400;color:#f4fff6;line-height:1;text-shadow:0 0 18px rgba(127,240,220,.75),0 0 4px rgba(127,240,220,.9),4px 5px 0 rgba(20,6,30,.85)}
+.hero .hand{font-size:clamp(52px,9vw,112px);transform:rotate(-3deg);animation:handin .8s .45s cubic-bezier(.2,1.4,.4,1) both}
+.credit-sub{font-family:Credit,Georgia,serif;font-style:italic;font-weight:700;color:var(--tan);text-shadow:-2px -2px 0 #1a1022,2px -2px 0 #1a1022,-2px 2px 0 #1a1022,2px 2px 0 #1a1022,5px 6px 6px rgba(10,0,20,.5)}
+.hero .credit-sub{font-size:clamp(22px,3.2vw,36px);margin:22px auto 0;max-width:22ch;text-wrap:balance;animation:floaty 5s ease-in-out infinite alternate}
+.pill{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 Bricolage;letter-spacing:.28em;text-transform:uppercase;color:var(--yellow);background:var(--ink);padding:10px 16px 10px 12px;border-radius:2px;box-shadow:4px 4px 0 rgba(20,10,28,.45);transform:rotate(-1.5deg)}
+.pill:before{content:"";width:22px;height:5px;border-radius:3px;background:currentColor}
+.hero .pill{margin-top:26px}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;font:900 15px/1 "Inter Display",sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:12px 18px;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn.alt{background:var(--cream);--sh:var(--yellow);box-shadow:3px 3px 0 var(--yellow)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn.alt:hover{box-shadow:4px 4px 0 var(--yellow)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+/* ---------- bands ---------- */
+.band{position:relative}
+.band.teal{background:radial-gradient(ellipse at 30% 35%,#2fd2c2 0%,#16a497 40%,#0c6f6b 85%)}
+.band.yel{background:radial-gradient(ellipse at 50% 45%,#ffe07a 0%,#ffc83a 50%,#f4a91d 100%);color:var(--ink)}
+.band.pur{background:radial-gradient(ellipse at 25% 30%,#4a2275 0%,#2c1247 55%,#1a0a2b 100%)}
+.band.tom{background:radial-gradient(ellipse at 30% 40%,#ff7a4a 0%,#e5472d 45%,#a3261b 100%)}
+.band.grn{background:radial-gradient(ellipse at 50% 40%,#2fb36a 0%,#1f8a4f 55%,#145c35 100%)}
+.band.sky{background:radial-gradient(ellipse at 50% 30%,#8fdcff 0%,#4fc0ee 45%,#2188c4 100%);color:var(--ink)}
+.band.pnk{background:radial-gradient(ellipse at 50% 40%,#ff9ccb 0%,#ff6fb0 50%,#d94a8f 100%);color:var(--ink)}
+.band.ink{background:#0b0610}
+h2{font:900 clamp(36px,5.4vw,64px)/.95 "Inter Display",sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:14px 0 18px;color:var(--cream);text-shadow:4px 5px 0 var(--ink);text-wrap:balance}
+.yel h2,.sky h2,.pnk h2{color:var(--cream);text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+h3{font:900 20px/1.1 "Inter Display",sans-serif;text-transform:uppercase;margin:26px 0 12px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:60ch;margin:0 0 22px}
+.note{font-size:14px;opacity:.85}
+/* ---------- cards (square box + hard drop shadow) ---------- */
+.card,.box{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink)}
+.card{padding:18px;display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;align-items:start}
+.tag{display:inline-block;align-self:flex-start;font:900 12px/1 "Inter Display";text-transform:uppercase;letter-spacing:.08em;padding:6px 9px;border-radius:2px;border:2px solid var(--ink);background:var(--c,var(--yellow));color:var(--ink)}
+.done{counter-reset:d;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.done li{counter-increment:d;position:relative;padding:44px 18px 18px;font-weight:600}
+.done li::before{content:counter(d);position:absolute;top:-14px;left:14px;width:44px;height:44px;border-radius:2px;border:2px solid var(--ink);background:var(--c);box-shadow:3px 3px 0 var(--ink);font:900 24px/40px "Inter Display";text-align:center;transform:rotate(-6deg)}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.phase{padding:22px 20px 18px;position:relative}
+.phase .num{position:absolute;right:-12px;top:-16px;width:54px;height:54px;border-radius:2px;background:var(--c);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:900 28px/50px "Inter Display";text-align:center;transform:rotate(8deg)}
+.phase b{font:900 26px/1 "Inter Display";text-transform:uppercase;display:block;margin-bottom:6px}
+.phase .dates{font-family:Credit,Georgia,serif;font-style:italic;font-weight:700;font-size:19px}
+.phase p{margin:8px 0 14px}
+.gate{display:flex;gap:10px;align-items:center;font-weight:700;border-top:2px dashed var(--ink);padding-top:12px}
+.gate:before{content:"";width:14px;height:14px;background:var(--c);border:2px solid var(--ink);transform:rotate(45deg);flex:none}
+.now{outline:3px solid var(--yellow);outline-offset:4px}
+/* checklists */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;min-height:44px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink)}
+.checks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--magenta);flex:none}
+.checks input:checked+span{text-decoration:line-through;opacity:.55}
+.checks .due{margin-left:auto;font:700 13px/1.6 Bricolage;white-space:nowrap;padding-left:8px;opacity:.7}
+.flag{padding:12px 16px;margin:10px 0;border-left:8px solid var(--yellow)}
+/* run / weeks */
+.run{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.run li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:14px 16px;align-items:baseline}
+.run time,.run .when{font-family:"Covered By Your Grace",cursive;font-size:28px;line-height:1;color:var(--magenta);white-space:nowrap}
+.run .tag{margin-right:8px}
+/* interview questions */
+.qs{counter-reset:q;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qs li{counter-increment:q;display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:8px;font-size:18px;line-height:1.35}
+.qs li::before{content:counter(q);font-family:"Covered By Your Grace",cursive;font-size:30px;line-height:.9;color:var(--magenta)}
+.qs.s4{counter-reset:q 3}.qs.s7{counter-reset:q 6}
+.qcard .tag{margin-bottom:8px}
+/* palette */
+.sw{display:flex;flex-wrap:wrap;gap:12px}
+.sw button{width:118px;height:92px;border:2px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink);font:700 13px/1.25 Bricolage;display:flex;align-items:flex-end;padding:10px;cursor:pointer;text-align:left}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.type .card span:first-child{font-size:30px;line-height:1.1}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+footer{background:#0b0610;text-align:center;padding:48px 16px 70px;display:grid;justify-items:center;gap:22px}
+footer .zow{width:min(320px,70vw)}
+footer .made{font:700 13px/1 Bricolage;letter-spacing:.3em;text-transform:uppercase;color:var(--tan)}
+footer .patch{height:120px;transform:rotate(-3deg);filter:drop-shadow(4px 6px 8px rgba(0,0,0,.55))}
+@keyframes pushin{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1%)}}
+@keyframes slam{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes handin{0%{opacity:0;transform:rotate(-3deg) translateY(40px) scale(.85)}100%{opacity:1;transform:rotate(-3deg)}}
+@keyframes floaty{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-10px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:820px){.road{grid-template-columns:1fr}}
+@media(max-width:600px){.run li{grid-template-columns:1fr;gap:4px}.hero{min-height:auto}}
+</style>    <!-- seo:start -->
+    <meta name="robots" content="noindex, nofollow">
+    <!-- seo:end -->
+</head><body>
+
+<header class="hero" id="top">
+<div class="bg"></div><div class="bloom"></div><div class="tint"></div>
+<div class="inner">
+<div class="art"><img src="img/hey_art.png" alt="Hey!"></div>
+<div class="hand">I'm New in Town</div>
+<div class="credit-sub">Two friends, new in town, finding their people.</div>
+<div class="pill">90 days to pitch</div>
+<nav class="nav"><a class="btn" href="#goal">The goal</a><a class="btn alt" href="#road">Roadmap</a><a class="btn alt" href="#film">Film E1</a><a class="btn alt" href="#guide">Host interviews</a><a class="btn alt" href="#weeks">Week by week</a><a class="btn alt" href="#open">Open questions</a></nav>
+</div>
+<span class="stamp">DEC. 03 2026</span>
+</header>
+
+<section class="band yel" id="goal"><div class="wrap">
+<span class="pill">The goal</span>
+<h2>Pitch-ready by March 3</h2>
+<p class="lead">Walkthrough for Tara. Film E1 by Dec 31, lock it by Feb 7, pitches out by Mar 3. "Done" means four things exist. If a task doesn't move one of them, it waits.</p>
+<ol class="done">
+<li class="box" style="--c:var(--pink)">A locked cut of E1</li>
+<li class="box" style="--c:var(--sky)">The HINT deck updated with E1 stills and the cut</li>
+<li class="box" style="--c:var(--mint)">A target list of sponsors, brands and community partners</li>
+<li class="box" style="--c:var(--tomato)">First pitches sent, with Jim in the loop as EP</li>
+</ol>
+</div></section>
+
+<section class="band pur" id="road"><div class="wrap">
+<span class="pill">The roadmap</span>
+<h2>Film, post, pitch</h2>
+<div class="road">
+<div class="box phase now" style="--c:var(--yellow)"><span class="num">1</span><b>Film E1</b><span class="dates">Dec 3 – Dec 31</span><p>Host interviews, curate the communities, then 2–4 shoot days across the groups. We are here.</p><div class="gate">Dec 31 · E1 in the can</div></div>
+<div class="box phase" style="--c:var(--sky)"><span class="num">2</span><b>Post</b><span class="dates">Jan 2 – Feb 7</span><p>Paper edit with Tara, string-outs, rough cut, fine cut, lock.</p><div class="gate">Feb 7 · E1 locked</div></div>
+<div class="box phase" style="--c:var(--pink)"><span class="num">3</span><b>Pitch</b><span class="dates">Feb 8 – Mar 3</span><p>Sizzle, updated deck, Jim walkthrough, first 10 pitches.</p><div class="gate">Mar 3 · Pitches out</div></div>
+</div>
+<p class="note" style="margin-top:22px">A phase isn't done until its gate is met. Tick boxes on this page are saved in your browser only.</p>
+</div></section>
+
+<section class="band teal" id="work"><div class="wrap">
+<span class="pill">Tara · Producing Partner</span>
+<h2>How we work together</h2>
+<p class="lead">Tara turns the big goal into three clear targets a week and holds the line on finishing. Async by default; a call only when something's stuck.</p>
+<div class="grid" id="rhythm"></div>
+<h3>Ground rules</h3>
+<div class="box flag">Max 3 targets a week. Something new comes in, something else comes out.</div>
+<div class="box flag">A target is a finished thing ("5 host interviews booked"), not an activity ("work on outreach").</div>
+<div class="box flag">New ideas go to the Parking lot, not into this week.</div>
+</div></section>
+
+<section class="band tom" id="film"><div class="wrap">
+<span class="pill">Phase 1 · Dec 3–31</span>
+<h2>Film E1</h2>
+<p class="lead">E1 is built around 3–5 community hosts we interview first, then filmed over 2–4 shoot days as each group meets. The interviews find the groups, events and people, and they're the first relationships for sponsors later.</p>
+<div class="two">
+<div><h3>Step 1 · Host interviews · Dec 3–16</h3><ul class="checks" data-g="s1"></ul>
+<h3>Starting list</h3><div class="grid" id="hosts"></div>
+<div class="box flag"><b>Guardrails:</b> interviews close Dec 16, and every shoot day is on the calendar that same day. Anything not shot by Dec 31 is cut from E1, not pushed.</div></div>
+<div><h3>Step 2 · Lock the shoot days · by Dec 16</h3><ul class="checks" data-g="s2"></ul>
+<h3>Step 3 · Shoot · Dec 17–31</h3><ul class="checks" data-g="s3"></ul>
+<h3>E1 segments · can land on different days</h3>
+<ol class="run">
+<li class="box"><span class="when">Open</span><div><b>Avalon Diner — cold open.</b> Bingo Card setup. 2417 Westheimer Rd. Location OK in writing.</div></li>
+<li class="box"><span class="when">Middle</span><div><b>Community groups + Xela.</b> The 2–3 groups from the interviews, at their own events. Xela closes 3pm, Tue–Sun.</div></li>
+<li class="box"><span class="when">Close</span><div><b>Woodland Heights lights — walk-and-talk.</b> Street closure is one Saturday only.</div></li>
+</ol></div>
+</div>
+</div></section>
+
+<section class="band sky" id="guide"><div class="wrap">
+<span class="pill">Lee's questions</span>
+<h2>Host interview guide</h2>
+<p class="lead">For hosts like Brenna (Ligaro). 15–20 minutes, phone or coffee. Move from their world, to the newcomer's experience, to how we help.</p>
+<div class="grid">
+<div class="card qcard"><span class="tag" style="--c:var(--yellow)">Their vibe</span><ol class="qs"><li>What's the vibe of your event?</li><li>What are the values?</li><li>What's the feeling people are gonna feel when they walk in the door?</li></ol></div>
+<div class="card qcard"><span class="tag" style="--c:var(--mint)">The newcomer's experience</span><ol class="qs s4"><li>Paint a picture: how are you reducing people's anxiety and welcoming them in?</li><li>When people walk into a place brand-new, what's the anchor?</li><li>How can people connect people?</li></ol></div>
+<div class="card qcard"><span class="tag" style="--c:var(--pink)">How we help</span><ol class="qs s7"><li>What can we do to help this community grow?</li><li>What are you looking for? How can we help serve you?</li><li>How can we help enhance your life?</li></ol></div>
+</div>
+<h3>Before you hang up, get</h3>
+<ul class="checks" data-g="hang"></ul>
+</div></section>
+
+<section class="band grn" id="post"><div class="wrap"><div class="two">
+<div><span class="pill">Phase 2 · Jan 2 – Feb 7</span><h2>Post</h2><p class="lead">E1 locked by Feb 7. Tara's Story Producer role lives here.</p><ul class="checks" data-g="post"></ul></div>
+<div><span class="pill">Phase 3 · Feb 8 – Mar 3</span><h2>Pitch</h2><p class="lead">First pitches out by Mar 3, led by the locked E1.</p><ul class="checks" data-g="pitch"></ul></div>
+</div></div></section>
+
+<section class="band pnk" id="weeks"><div class="wrap">
+<span class="pill">Monday targets</span>
+<h2>Week by week</h2>
+<p class="lead">First draft. Tara and Michael adjust each week, three max.</p>
+<ol class="run" id="weeklist"></ol>
+</div></section>
+
+<section class="band pur" id="kit"><div class="wrap">
+<span class="pill">From the deck</span>
+<h2>Brand kit</h2>
+<p class="lead">Tokens from the HINT deck. Full style guide: <a href="https://claude.ai/artifact/53o8Sc1XSdis5qpTDMrk7c">HINT Style Guide</a> · logos and wardrobe: <a href="https://claude.ai/artifact/VxSKyAJSynFBkbH1fhKebS">Ep. 1 Board</a>.</p>
+<div class="sw" id="sw"></div>
+<p class="note" style="margin-top:10px">Click a swatch to copy its hex.</p>
+<div class="type">
+<div class="card"><span class="hand" style="text-shadow:none;color:var(--ink)">I'm New in Town</span><span>Covered By Your Grace — show title</span></div>
+<div class="card"><span style="font-family:Credit,serif;font-style:italic;font-weight:700">Finding their people</span><span>Credit serif, bold italic — subheads</span></div>
+<div class="card"><span style="font:900 28px/1 'Inter Display';text-transform:uppercase">Week by week</span><span>Inter Display Black — headlines, buttons</span></div>
+<div class="card"><span style="font-weight:600">Bricolage Grotesque</span><span>Body copy</span></div>
+</div>
+<p class="note" style="margin-top:16px">Buttons and cards: 2px ink border, 7px radius, 3px 3px 0 hard shadow (Breakfast Clubbing kit). Look: FX3/FX6, cinematic, lots of close-ups. Wardrobe: Michael in the yellow satin FR2 Tokyo jacket; Lee in the cream varsity + camo pants.</p>
+</div></section>
+
+<section class="band yel" id="open"><div class="wrap"><div class="two">
+<div><span class="pill">To decide</span><h2>Open questions</h2>
+<div class="box flag">Which days for each group? Christmas week is tricky: groups may pause Dec 24–25 and Dec 31. The lights street closure is one Saturday only.</div>
+<div class="box flag">Confirm Olaa Olabi (DP) and Matt Petrunak (camera op).</div>
+<div class="box flag">Which Xela location, and do the owners OK filming?</div>
+<div class="box flag">Theme for E1: "Debut" (illjazz) license, or the Suno track as fallback?</div>
+<div class="box flag">Does the pitch cut need the roller-derby intro, or does the locked title animation carry it?</div></div>
+<div><span class="pill">Later</span><h2>Parking lot</h2><p class="lead">New ideas land here, not in this week. Revisit at the Mar 1 review.</p>
+<div class="box flag">Episodes 2–6</div><div class="box flag">A HINT season in another city</div></div>
+</div></div></section>
+
+<footer><img class="zow" src="img/zow.png" alt="ZOW!"><span class="made">Created by</span><img class="patch" src="img/ysj_patch.png" alt="Yellow Satin Jacket"><a class="btn" href="#top">Back to top</a></footer>
+
+<script>{
+const groups={
+s1:[["heyimnewintown.com live with the community form","Dec 3"],["Share the link on Nextdoor and Houston Facebook groups","Dec 5"],["List 8–10 candidate hosts and groups in Houston","Dec 5"],["Book 3–5 interviews","Dec 9"],["Run the interviews; Lee joins where she can","Dec 16"],["Pick the 2–3 communities E1 is built around","Dec 16"]],
+s2:[["Put every shoot day (2–4) on the calendar, matched to each group's events","Dec 16"],["Confirm crew for each day: Olaa (DP), Matt (camera op)","Dec 16"],["Written location OKs: Avalon, Xela, each group","Dec 16"],["Shoot plan + Bingo Card to Lee and crew","Dec 16"]],
+s3:[["Shoot days done","Dec 31"],["Back up footage after every shoot day, two copies",""],["5-line \"what we got\" note to Tara after each day","+48 hrs"]],
+hang:[["Their next 1–2 events (dates, places)",""],["Whether they're open to being filmed for E1",""],["Their audience (Instagram, list size) for sponsor talks",""],["Best way to reach them",""]],
+post:[["Transcribe in Premiere, log selects","Jan 6"],["Tara: rough arc + highlighted moments","Jan 13"],["Michael: string-outs and rough cut","Jan 22"],["Tara reviews rough cut, notes back","Jan 27"],["Fine cut, music, titles, color, mix","Feb 6"],["Lock E1","Feb 7"]],
+pitch:[["60–90 sec sizzle from E1","Feb 11"],["Deck updated: stills, sizzle, cut link","Feb 13"],["Walk Jim through it; agree who he pitches","Feb 17"],["Target list: sponsors, brands, tourism boards, Phase 1 hosts","Feb 17"],["Send first 10 pitches","Feb 27"],["Follow up, book first meetings","Mar 3"]]};
+let saved={};try{saved=JSON.parse(localStorage.getItem('hint-roadmap')||'{}')}catch(_){}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+for(const ul of document.querySelectorAll('.checks')){const g=ul.dataset.g;ul.innerHTML=groups[g].map(([t,d],i)=>{const id=g+'-'+i;return `<li><label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span>${esc(t)}</span>${d?`<span class="due">${esc(d)}</span>`:''}</label></li>`}).join('')}
+document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;saved[e.target.id]=e.target.checked;try{localStorage.setItem('hint-roadmap',JSON.stringify(saved))}catch(_){}});
+document.getElementById('rhythm').innerHTML=[["Monday","Michael → Tara","This week's 3 targets, anything blocking, one decision needed.","var(--yellow)"],["Monday","Tara → Michael","Reframe or trim the targets so they're clear and doable.","var(--yellow)"],["Friday","Michael → Tara","Done / not done, what carries over, what got in the way.","var(--pink)"],["Friday","Tara → Michael","Quick read on pace vs. the goal; flag anything drifting.","var(--pink)"]].map(([d,w,t,c])=>`<div class="card"><span class="tag" style="--c:${c}">${d}</span><b>${w}</b><span>${t}</span></div>`).join('');
+document.getElementById('hosts').innerHTML=[["Brenna","Ligaro"],["Benji Aguilar & Kaitlin O'Brien","Xela Coffee Roasters — also need their OK to film"],["Woodland Heights organizers","Lights in the Heights"],["Houston roller derby crew","For the intro shoot"]].map(([n,c])=>`<div class="card"><b>${n}</b><span>${c}</span></div>`).join('');
+const ph={Film:'var(--yellow)',Post:'var(--sky)',Pitch:'var(--pink)'};
+document.getElementById('weeklist').innerHTML=[["Dec 3","Film","Candidate host list · interviews booked · Tara says yes to the plan"],["Dec 7","Film","Host interviews underway · groups' event dates in hand"],["Dec 14","Film","Interviews done · every shoot day on the calendar · first shoot day"],["Dec 21","Film","Shoot days with the groups · backups + notes to Tara"],["Dec 28","Film","Final shoot day · E1 in the can by Dec 31"],["Jan 4","Post","Transcripts done · selects logged"],["Jan 11","Post","Tara's rough arc and highlighted moments"],["Jan 18","Post","String-outs · rough cut"],["Jan 25","Post","Tara's notes · start fine cut"],["Feb 1","Post","Music, titles, color, mix · E1 locked Feb 7"],["Feb 8","Pitch","Sizzle cut · deck updated"],["Feb 15","Pitch","Jim walkthrough · target list · first 5 pitches"],["Feb 22","Pitch","Next 5 pitches · follow-ups"],["Mar 1","Pitch","First meetings booked · review the 90 days"]].map(([w,p,t])=>`<li class="box"><time>${w}</time><div><span class="tag" style="--c:${ph[p]}">${p}</span>${t}</div></li>`).join('');
+const sw=[["Ink","#140a1c"],["Cream","#fff6e4"],["Tan","#f2e2c2"],["Yellow","#ffc83a"],["Magenta","#b42cb0"],["Purple","#5b2a9e"],["Teal","#17b3a6"],["Sky","#4fc0ee"],["Tomato","#e5472d"],["Pink","#ff6fb0"],["Mint","#7ff0dc"]];
+const dark=['#140a1c','#b42cb0','#5b2a9e','#17b3a6','#e5472d'];
+const swEl=document.getElementById('sw');
+swEl.innerHTML=sw.map(([n,h])=>`<button style="background:${h};color:${dark.includes(h)?'#fff6e4':'#140a1c'}" data-h="${h}">${n}<br>${h}</button>`).join('');
+swEl.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.h);const o=b.innerHTML;b.innerHTML='Copied!';setTimeout(()=>b.innerHTML=o,900)}catch(_){}});
+}</script>
+</body></html>

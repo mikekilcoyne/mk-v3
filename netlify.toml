@@ -15,3 +15,11 @@
 [[edge_functions]]
   path = "/hint/*"
   function = "hint-gate"
+
+[[edge_functions]]
+  path = "/hint-roadmap"
+  function = "hint-gate"
+
+[[edge_functions]]
+  path = "/hint-roadmap/*"
+  function = "hint-gate"
